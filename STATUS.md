@@ -30,7 +30,7 @@ The server speaks newline-delimited JSON-RPC over stdio and is normally started 
 
 ## Verification
 
-- `python3 -m pytest -q` -> 42 passed.
+- `python3 -m pytest -q` -> 43 passed.
 - `python3 -m compileall -q homebrew_batch_log_mcp tests` -> success.
 - `python3 -m pip wheel . --no-deps --no-build-isolation` -> wheel built successfully.
 - Manual stdio smoke test with `initialize` and `tools/list` -> valid JSON-RPC responses, exit code 0.
