@@ -77,6 +77,14 @@ def test_bottled_batch_is_not_checked_for_stall():
     assert result["status"] == "complete"
 
 
+def test_manually_bottled_status_skips_stall_checks():
+    batch = make_batch([("2026-11-01", 1.052), ("2026-11-09", 1.052)])
+    batch["status"] = "bottled"
+    result = detect_stall(batch)
+    assert result["stalled"] is False
+    assert result["status"] == "complete"
+
+
 def test_analysis_uses_first_and_last_reading():
     analysis = analyze_batch(make_batch([("2026-11-01", 1.052), ("2026-11-09", 1.018)]))
     assert analysis["original_gravity"] == 1.052

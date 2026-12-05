@@ -156,7 +156,7 @@ def detect_stall(
 ) -> Dict[str, Any]:
     """Inspect the last two gravity readings and report whether fermentation stalled."""
 
-    if batch.get("bottling"):
+    if batch.get("bottling") or batch.get("status") == "bottled":
         return {
             "status": "complete",
             "stalled": False,
