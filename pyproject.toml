@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "homebrew-batch-log-mcp"
+version = "0.1.0"
+description = "Local-first stdio MCP server for logging homebrew batches, gravity readings, yeast, and bottling dates."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Asdale Dynamics, LLC" }]
+keywords = ["homebrewing", "mcp", "local-first", "brewing", "json"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7", "jsonschema>=4"]
+
+[project.scripts]
+homebrew-batch-log-mcp = "homebrew_batch_log_mcp.server:main"
+
+[tool.setuptools.packages.find]
+include = ["homebrew_batch_log_mcp*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

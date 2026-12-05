@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:homebrew-batch-log:schema:batch:1",
+  "title": "Homebrew Batch",
+  "description": "One homebrew batch stored as a plain JSON file by homebrew-batch-log-mcp.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "style",
+    "brew_date",
+    "batch_size",
+    "batch_size_unit",
+    "status",
+    "notes",
+    "created_at",
+    "updated_at",
+    "ingredients",
+    "yeast",
+    "gravity_readings",
+    "bottling"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^b-[0-9a-f]{10}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "style": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "brew_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "batch_size": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "batch_size_unit": {
+      "type": "string",
+      "enum": ["L", "gal"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "bottled", "archived"]
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "ingredients": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ingredient"
+      }
+    },
+    "yeast": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/yeast"
+      }
+    },
+    "gravity_readings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/gravity_reading"
+      }
+    },
+    "bottling": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/bottling"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "ingredient": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "kind", "amount", "unit", "added_at", "notes"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^i-[0-9a-f]{10}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["grain", "malt_extract", "hop", "yeast", "adjunct", "fining", "water_treatment", "other"]
+        },
+        "amount": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "added_at": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 4000
+        }
+      }
+    },
+    "yeast": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "strain", "lab", "form", "amount", "unit", "pitch_date", "notes"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^y-[0-9a-f]{10}$"
+        },
+        "strain": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "lab": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "form": {
+          "type": "string",
+          "enum": ["dry", "liquid", "slurry", "other"]
+        },
+        "amount": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "pitch_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 4000
+        }
+      }
+    },
+    "gravity_reading": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "date", "specific_gravity", "temperature_c", "notes"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^g-[0-9a-f]{10}$"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "specific_gravity": {
+          "type": "number",
+          "minimum": 0.9,
+          "maximum": 1.2
+        },
+        "temperature_c": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 4000
+        }
+      }
+    },
+    "bottling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bottling_date", "final_gravity", "priming_sugar_g", "bottles", "notes"],
+      "properties": {
+        "bottling_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "final_gravity": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0.9,
+              "maximum": 1.2
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "priming_sugar_g": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bottles": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 4000
+        }
+      }
+    }
+  }
+}

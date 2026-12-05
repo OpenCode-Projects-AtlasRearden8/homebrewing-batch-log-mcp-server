@@ -1,0 +1,6 @@
+Problem: A homebrewer writes "5 gal IPA, 1.052 OG, pitched US-05 on 11/1, dry hop 11/6" in a paper notebook, then three weeks later cannot remember whether the gravity stopped at 1.018 or was still dropping, so they guess about bottling and risk bottle bombs.
+Who: Small-batch homebrewers (1-5 gallon batches) who keep paper brew logs and already use an MCP-capable AI assistant such as Claude Desktop or a local client.
+Today: They flip through smudged notebook pages, retype numbers into phone calculators, and manually apply the 131.25 ABV formula. Readings from different days are easy to mix up, and nothing warns them that fermentation has stalled until the beer tastes wrong.
+Alternatives: Brewer's Friend and Brewfather are polished cloud brew logs, but both need accounts, subscriptions, and network access, and the data lives in their cloud rather than plain local files. A paper notebook plus a calculator has no structured export, no automatic ABV, and no stall detection.
+Why this wins: It is a zero-dependency, local-first MCP server that turns conversational logging into plain JSON files on disk, computes ABV and apparent attenuation automatically, flags stalled fermentation from gravity trends, and exports every batch as JSON without an account or a network connection.
+VERDICT: BUILD
